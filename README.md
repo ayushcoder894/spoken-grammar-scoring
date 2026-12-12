@@ -95,11 +95,25 @@ Chosen over `wav2vec2-base-960h` CTC after a side-by-side test: CTC garbled high
 CPU run (`--device cpu --limit 8 --max_audio_sec 10 --epochs 1`): completed in 53 s with 2 workers, printed all four parameter groups, losses, grad norm and metrics, saved a checkpoint.
 
 ## Results
-RESULTS_PLACEHOLDER
+`python train.py` on the RTX 4060 (15 epochs, 210 optimizer steps, ~13 min). Full log: `train_log.txt`.
+
+| | Pearson | RMSE |
+|---|---|---|
+| Predict train mean (baseline) | — | 0.8957 |
+| Epoch 1 | 0.4290 | 0.8946 |
+| **Best: epoch 9 (`best.pt`)** | **0.7311** | **0.6653** |
+| Epoch 15 (last) | 0.7511 | 0.6825 |
+
+- `python test.py` reproduces the best epoch exactly: Pearson 0.7311, RMSE 0.6653. Writes 13 rows to `preds.csv` in `train.csv` order, and the labels match `train.csv`.
+- `python test.py --device cpu` also matches (checked on an earlier checkpoint: 0.4237 / 0.8815 on CPU vs 0.4238 / 0.8815 in training, which is float rounding).
+- `python test.py --csv test.csv --out test_preds.csv` writes 32 rows in `test.csv` order, `true_score` blank, predictions in [1.99, 3.60], metrics skipped.
+- Train loss fell from 0.59 to 0.17 while validation RMSE levelled off around 0.67–0.69 after epoch 9. That points to the start of overfitting on 55 clips.
+- Pre-clip grad norm rose from about 0.9 to 5–11 on average (max 20.4) once the learning rate peaked. `clip_grad_norm_(1.0)` held it, and validation still improved, but a lower `--lr_head` would be worth trying.
 
 ## Limitations
 - 68 labelled clips; a 13-clip validation set makes RMSE/Pearson very noisy (±0.1 RMSE from split choice alone). No cross-validation.
-- Label imbalance: 37% of labels are 3.0 and only 7 clips are ≥ 4.0, so the model tends to regress to the mean.
+- The best epoch was **picked on the same 13 validation clips it is reported on**, so 0.6653 / 0.7311 is optimistic. There is no separate labelled test set.
+- Label imbalance: 37% of labels are 3.0 and only 7 clips are ≥ 4.0, so predictions bunch toward the mean. Validation predictions span only [2.15, 3.41], so the 4.5 and 5.0 clips are under-predicted.
 - Text comes from ASR: Whisper can drop fillers or occasionally smooth a word (e.g. possible “will” → “would” in `audio_275`), which hides some grammar errors.
 - Possible speaker overlap between train and test via shared ids (not verified).
 - wav2vec2-base GroupNorm makes frozen features slightly batch-padding dependent (see deviation 2).
