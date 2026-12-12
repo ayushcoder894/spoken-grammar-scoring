@@ -1,0 +1,27 @@
+device=cuda  args={'data_root': 'dataset 1\\dataset', 'transcripts': 'transcripts.csv', 'max_audio_sec': 60.0, 'epochs': 10, 'batch_size': 4, 'seed': 42, 'd': 128, 'dropout': 0.2, 'lr_seq': 0.0001, 'lr_head': 0.0003, 'weight_decay': 0.01, 'warmup_frac': 0.1, 'w_l1': 0.3, 'w_mse': 0.7, 'max_tokens': 256, 'num_workers': 2, 'limit': 0, 'no_aug': False, 'device': 'auto', 'ckpt': 'best_lrhead3e-4.pt', 'selfcheck': False}
+train=55 val=13 (split saved to split.csv)  train label mean=2.8182
+params: frozen=203,853,952  trainable=733,468
+optimizer param groups:
+  seq_decay      lr=1e-04 wd=0.01 tensors= 14 params=565,376
+  seq_no_decay   lr=1e-04 wd=0.00 tensors= 20 params=3,585
+  head_decay     lr=3e-04 wd=0.01 tensors=  3 params=163,968
+  head_no_decay  lr=3e-04 wd=0.00 tensors=  5 params=539
+schedule: 140 optimizer steps, 14 warmup, cosine after
+epoch  1/10 | train L1=0.5869 MSE=0.5943 total=0.5921 | grad_norm mean=0.9109 max=1.7604 | val Pearson=0.4691 RMSE=0.8952 (mean-baseline RMSE=0.8957) | lr_seq=1.00e-04 | 75s
+  saved best_lrhead3e-4.pt (best val RMSE 0.8952)
+epoch  2/10 | train L1=0.5867 MSE=0.5936 total=0.5915 | grad_norm mean=0.7831 max=1.4551 | val Pearson=0.4710 RMSE=0.8924 (mean-baseline RMSE=0.8957) | lr_seq=9.70e-05 | 30s
+  saved best_lrhead3e-4.pt (best val RMSE 0.8924)
+epoch  3/10 | train L1=0.5815 MSE=0.5900 total=0.5875 | grad_norm mean=1.2894 max=2.1437 | val Pearson=0.4687 RMSE=0.8859 (mean-baseline RMSE=0.8957) | lr_seq=8.83e-05 | 32s
+  saved best_lrhead3e-4.pt (best val RMSE 0.8859)
+epoch  4/10 | train L1=0.5678 MSE=0.5642 total=0.5653 | grad_norm mean=1.4115 max=3.0030 | val Pearson=0.5275 RMSE=0.8652 (mean-baseline RMSE=0.8957) | lr_seq=7.50e-05 | 38s
+  saved best_lrhead3e-4.pt (best val RMSE 0.8652)
+epoch  5/10 | train L1=0.5307 MSE=0.5262 total=0.5275 | grad_norm mean=2.4597 max=4.4854 | val Pearson=0.5435 RMSE=0.8380 (mean-baseline RMSE=0.8957) | lr_seq=5.87e-05 | 41s
+  saved best_lrhead3e-4.pt (best val RMSE 0.8380)
+epoch  6/10 | train L1=0.4829 MSE=0.4426 total=0.4547 | grad_norm mean=3.4510 max=6.8162 | val Pearson=0.5544 RMSE=0.8145 (mean-baseline RMSE=0.8957) | lr_seq=4.13e-05 | 41s
+  saved best_lrhead3e-4.pt (best val RMSE 0.8145)
+epoch  7/10 | train L1=0.4540 MSE=0.4002 total=0.4164 | grad_norm mean=4.9581 max=11.1030 | val Pearson=0.5539 RMSE=0.8105 (mean-baseline RMSE=0.8957) | lr_seq=2.50e-05 | 43s
+  saved best_lrhead3e-4.pt (best val RMSE 0.8105)
+epoch  8/10 | train L1=0.4227 MSE=0.3511 total=0.3726 | grad_norm mean=4.3965 max=9.5051 | val Pearson=0.5722 RMSE=0.7837 (mean-baseline RMSE=0.8957) | lr_seq=1.17e-05 | 35s
+  saved best_lrhead3e-4.pt (best val RMSE 0.7837)
+epoch  9/10 | train L1=0.4158 MSE=0.3474 total=0.3679 | grad_norm mean=4.6352 max=10.7866 | val Pearson=0.5713 RMSE=0.7879 (mean-baseline RMSE=0.8957) | lr_seq=3.02e-06 | 44s
+epoch 10/10 | train L1=0.4068 MSE=0.3297 total=0.3528 | grad_norm mean=3.7027 max=8.8084 | val Pearson=0.5726 RMSE=0.7862 (mean-baseline RMSE=0.8957) | lr_seq=0.00e+00 | 37s
