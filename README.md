@@ -132,5 +132,5 @@ The lower LR halved the gradient norms but underfit: train loss stayed twice as 
 - wav2vec2-base GroupNorm makes frozen features slightly batch-padding dependent (see deviation 2).
 
 ## AI tools
-Built with Claude (Claude Code). Session link / export: **`<ADD PUBLIC SESSION LINK OR EXPORT FILE HERE>`**
+Built with Claude (Claude Code desktop app). The full exported session is in [`ai_session/claude_code_session.jsonl`](ai_session/claude_code_session.jsonl): one JSON object per message, including tool calls and their outputs. The email address is redacted.
 All AI-written code was checked: dataset audit against the spec, loader compared against an independent `soundfile` path (caught a stereo-interleaving bug), ASR compared on real clips, transcript checks, and the `--selfcheck` assertions above.
