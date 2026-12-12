@@ -1,0 +1,21 @@
+# data (not redistributable) and model cache
+dataset/
+dataset 1/
+*.zip
+hf_cache/
+
+# smoke-test checkpoint (best.pt IS committed so test.py runs out of the box)
+cpu_smoke.pt
+
+# scratch / python
+__pycache__/
+*.pyc
+*.output
+scratch/
+*.tmp
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# assignment brief (SHL copyright)
+*.pdf
